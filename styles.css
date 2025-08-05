@@ -1,0 +1,301 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #d8d8dc;
+}
+
+.animate-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+.animate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    border-color: #a5e4fb;
+}
+
+.btn-primary {
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.btn-primary:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    animation: none;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.hero-carousel {
+    position: relative;
+    background: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), url('https://source.unsplash.com/random/1600x900/?travel');
+    background-size: cover;
+    background-position: center;
+    animation: slide 12s infinite ease-in-out;
+}
+
+@keyframes slide {
+    0%, 33% {
+        background-image: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), url('https://source.unsplash.com/random/1600x900/?travel');
+    }
+    33%, 66% {
+        background-image: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), url('https://source.unsplash.com/random/1600x900/?destination');
+    }
+    66%, 100% {
+        background-image: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), url('https://source.unsplash.com/random/1600x900/?adventure');
+    }
+}
+
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #ff6b6b;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+header {
+    background: #000000;
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease;
+}
+
+header.scrolled {
+    background: #000000;
+}
+
+#buses {
+    background: #FFB38E;
+}
+
+#tours {
+    background: #FFCF9D;
+}
+
+#about {
+    background: #FFB26F;
+}
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-bg {
+    background: url('https://source.unsplash.com/random/1600x200/?pattern') repeat;
+    background-size: 150px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.sticky-cta {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+}
+
+.text-animate {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textFadeIn 1s ease-out forwards;
+}
+
+.text-animate-delay {
+    animation-delay: 0.3s;
+}
+
+@keyframes textFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glow-border {
+    transition: box-shadow 0.3s ease;
+}
+
+.glow-border:hover {
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+}
+
+.whatsapp-container {
+    text-align: center;
+    padding: 80px 20px;
+    min-height: 50vh;
+    background: linear-gradient(rgba(0, 30, 60, 0.8), rgba(0, 30, 60, 0.8)), url('https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    background: #25D366;
+    color: #FFF;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.whatsapp-btn:hover {
+    background: #1DA851;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-btn i {
+    margin-right: 10px;
+    font-size: 22px;
+}
+
+.whatsapp-tooltip {
+    visibility: hidden;
+    background-color: #001e3c;
+    color: #FFF;
+    text-align: center;
+    border-radius: 6px;
+    padding: 6px 12px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 14px;
+}
+
+.whatsapp-btn:hover .whatsapp-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.about-box {
+    background: linear-gradient(135deg, #4e2c1e, #2e1a10);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.booking-form-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.booking-form-container label {
+    display: block;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.booking-form-container input,
+.booking-form-container textarea,
+.booking-form-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.booking-form-container input:focus,
+.booking-form-container textarea:focus,
+.booking-form-container select:focus {
+    border-color: #ff6b6b;
+    outline: none;
+}
+
+.booking-form-container textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.booking-form-container button {
+    width: 100%;
+    background: #ff6b6b;
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.booking-form-container button:hover {
+    background: #e55a5a;
+    transform: scale(1.05);
+}

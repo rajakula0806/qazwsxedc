@@ -1,26 +1,50 @@
+/*
+ * ===========================================================================
+ * Global Styles and Responsive Base
+ * ===========================================================================
+ */
 body {
+    /* Use 'Poppins' for a modern feel. 'sans-serif' as a fallback. */
     font-family: 'Poppins', sans-serif;
+    /* A soft, subtle background color. */
     background: #d8d8dc;
+    /* Ensure the body font size is based on the root element for better scaling. */
+    font-size: 16px;
+    /* Prevent horizontal scrolling on mobile. */
+    overflow-x: hidden;
 }
 
+/*
+ * ===========================================================================
+ * Responsive Card and Button Animations
+ * These animations are generally fine and don't need major mobile adjustments,
+ * as they rely on hover and simple transforms.
+ * ===========================================================================
+ */
 .animate-card {
+    /* Smooth transition for hover effects. */
     transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
 }
 
 .animate-card:hover {
+    /* Lift the card and add a shadow on hover. */
     transform: translateY(-10px);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
     border-color: #a5e4fb;
 }
 
 .btn-primary {
+    /* Smooth transitions for button interactions. */
     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    /* A subtle pulse animation to draw attention. */
     animation: pulse 2s infinite;
 }
 
 .btn-primary:hover {
+    /* Scale the button up and add a shadow on hover. */
     transform: scale(1.1);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    /* Disable the pulse animation on hover. */
     animation: none;
 }
 
@@ -30,12 +54,21 @@ body {
     100% { transform: scale(1); }
 }
 
+/*
+ * ===========================================================================
+ * Hero Section and Background Carousel
+ * ===========================================================================
+ */
 .hero-carousel {
     position: relative;
+    /* The gradient overlay ensures text is readable on top of the images. */
     background: linear-gradient(rgba(0, 30, 60, 0.7), rgba(0, 30, 60, 0.7)), url('https://source.unsplash.com/random/1600x900/?travel');
     background-size: cover;
     background-position: center;
+    /* The sliding animation for the background images. */
     animation: slide 12s infinite ease-in-out;
+    /* Set a responsive height using viewport units. */
+    min-height: 80vh;
 }
 
 @keyframes slide {
@@ -50,9 +83,16 @@ body {
     }
 }
 
+/*
+ * ===========================================================================
+ * Navigation Bar
+ * ===========================================================================
+ */
 .nav-link {
     position: relative;
     transition: color 0.3s ease;
+    /* Use a relative font size for better scaling. */
+    font-size: 1rem;
 }
 
 .nav-link::after {
@@ -74,24 +114,28 @@ header {
     background: #000000;
     backdrop-filter: blur(10px);
     transition: background-color 0.3s ease;
+    /* Ensure the header is always on top. */
+    z-index: 100;
 }
 
 header.scrolled {
     background: #000000;
 }
 
-#buses {
-    background: #FFB38E;
-}
+/*
+ * ===========================================================================
+ * Section-specific Backgrounds
+ * ===========================================================================
+ */
+#buses { background: #FFB38E; }
+#tours { background: #FFCF9D; }
+#about { background: #FFB26F; }
 
-#tours {
-    background: #FFCF9D;
-}
-
-#about {
-    background: #FFB26F;
-}
-
+/*
+ * ===========================================================================
+ * Animation for Sections
+ * ===========================================================================
+ */
 .fade-in-section {
     opacity: 0;
     transform: translateY(20px);
@@ -108,6 +152,12 @@ header.scrolled {
     background-size: 150px;
 }
 
+/*
+ * ===========================================================================
+ * Modal Styles
+ * The modal is already well-designed for responsiveness with max-width and percentage widths.
+ * ===========================================================================
+ */
 .modal {
     display: none;
     position: fixed;
@@ -123,12 +173,15 @@ header.scrolled {
 
 .modal-content {
     background: white;
+    /* Use responsive padding with a max value. */
     padding: 30px;
     width: 90%;
     max-width: 800px;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     position: relative;
+    /* Add a small margin to prevent it from touching the viewport edges on very small screens. */
+    margin: 10px;
 }
 
 .modal-close {
@@ -140,6 +193,11 @@ header.scrolled {
     color: #333;
 }
 
+/*
+ * ===========================================================================
+ * Sticky Call-to-Action (CTA)
+ * ===========================================================================
+ */
 .sticky-cta {
     position: fixed;
     bottom: 30px;
@@ -147,6 +205,12 @@ header.scrolled {
     z-index: 100;
 }
 
+/*
+ * ===========================================================================
+ * Text Animations
+ * These are also fine for mobile as they are based on element state.
+ * ===========================================================================
+ */
 .text-animate {
     opacity: 0;
     transform: translateY(20px);
@@ -172,8 +236,14 @@ header.scrolled {
     box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
 }
 
+/*
+ * ===========================================================================
+ * Whatsapp Section
+ * ===========================================================================
+ */
 .whatsapp-container {
     text-align: center;
+    /* Use responsive padding and min-height. */
     padding: 80px 20px;
     min-height: 50vh;
     background: linear-gradient(rgba(0, 30, 60, 0.8), rgba(0, 30, 60, 0.8)), url('https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');
@@ -207,28 +277,45 @@ header.scrolled {
     font-size: 22px;
 }
 
+/* Adjusting tooltip for mobile to prevent layout issues. */
 .whatsapp-tooltip {
-    visibility: hidden;
-    background-color: #001e3c;
-    color: #FFF;
-    text-align: center;
-    border-radius: 6px;
-    padding: 6px 12px;
-    position: absolute;
-    z-index: 1;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    font-size: 14px;
+    /* By default, hide the tooltip. */
+    display: none;
 }
 
-.whatsapp-btn:hover .whatsapp-tooltip {
-    visibility: visible;
-    opacity: 1;
+/* Show the tooltip only on devices that support hover (desktop). */
+@media (min-width: 768px) {
+    .whatsapp-tooltip {
+        visibility: hidden;
+        background-color: #001e3c;
+        color: #FFF;
+        text-align: center;
+        border-radius: 6px;
+        padding: 6px 12px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 14px;
+        display: block; /* Make sure it's a block-level element when visible. */
+    }
+
+    .whatsapp-btn:hover .whatsapp-tooltip {
+        visibility: visible;
+        opacity: 1;
+    }
 }
 
+/*
+ * ===========================================================================
+ * About Box and Booking Form
+ * These sections are already quite responsive, but we'll add some minor
+ * adjustments for padding and font size on mobile.
+ * ===========================================================================
+ */
 .about-box {
     background: linear-gradient(135deg, #4e2c1e, #2e1a10);
     padding: 40px;
@@ -298,4 +385,40 @@ header.scrolled {
 .booking-form-container button:hover {
     background: #e55a5a;
     transform: scale(1.05);
+}
+
+/*
+ * ===========================================================================
+ * Media Queries for Mobile Devices
+ * These styles will apply to screens with a maximum width of 768px.
+ * ===========================================================================
+ */
+@media (max-width: 768px) {
+    /* Adjust body font size to make text more readable on smaller screens. */
+    body {
+        font-size: 14px;
+    }
+
+    /* Reduce header and hero carousel height to save vertical space. */
+    .hero-carousel {
+        min-height: 60vh;
+    }
+
+    /* Adjust padding for sections to prevent content from hitting the edges. */
+    .whatsapp-container,
+    .about-box,
+    .booking-form-container {
+        padding: 40px 15px; /* Adjust horizontal padding. */
+    }
+
+    /* Make the sticky CTA button slightly smaller and move it to the bottom-right corner. */
+    .sticky-cta {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    /* Adjust modal content padding for a better fit on mobile. */
+    .modal-content {
+        padding: 20px;
+    }
 }

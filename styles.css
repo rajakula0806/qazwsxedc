@@ -330,6 +330,8 @@ header.scrolled {
     /* Ensure text breaks within the container. */
     word-wrap: break-word;
     overflow-wrap: break-word;
+    /* Add this to prevent any content from overflowing the container. */
+    overflow: hidden;
 }
 
 .about-box:hover {
@@ -347,6 +349,8 @@ header.scrolled {
     /* Ensure text breaks within the container. */
     word-wrap: break-word;
     overflow-wrap: break-word;
+    /* Add this to prevent any content from overflowing the container. */
+    overflow: hidden;
 }
 
 .booking-form-container label {
@@ -433,3 +437,4 @@ header.scrolled {
         padding: 20px;
     }
 }
+
